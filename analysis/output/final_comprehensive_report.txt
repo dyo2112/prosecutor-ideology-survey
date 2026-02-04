@@ -1,0 +1,196 @@
+
+================================================================================
+COMPREHENSIVE ANALYSIS REPORT: DA PROGRESSIVENESS SURVEY
+================================================================================
+
+ANALYSIS METADATA:
+- Analysis Date: October 2025
+- Minimum Ratings Threshold: 10
+- Scale: 1-4 (Very Traditional=1, Traditional=2, Progressive=3, Very Progressive=4)
+- Not Familiar responses excluded from mean calculations
+
+================================================================================
+PART 1: SAMPLE COMPOSITION
+================================================================================
+
+Total Respondents (Consented): 493
+  - Academic (e.g., law professor, criminal justice researcher): 185 (37.5%)
+  - Defense Attorney: 191 (38.7%)
+  - Prosecutor: 44 (8.9%)
+
+================================================================================
+PART 2: FAMILIARITY ANALYSIS
+================================================================================
+
+Notable Prosecutors (50 National DAs):
+  - Total rating opportunities: 19,850
+  - Explicit "Not Familiar": 16,569 (83.5%)
+  - Left blank: 510 (2.6%)
+  - Substantive ratings: 2,771 (14.0%)
+
+Average familiarity rate: 14.3%
+Most familiar: Larry Krasner (53.6%)
+
+================================================================================
+PART 3: OVERALL PROGRESSIVENESS DISTRIBUTION
+================================================================================
+
+Prosecutors with ≥10 ratings: 50
+
+Mean score for all 50 national DAs: 2.74
+Median score: 2.82
+
+Ideological Distribution:
+  - Progressive (≥3): 19 (38%)
+  - Moderate (>2 and <3): 24 (48%)
+  - Traditional (≤2): 7 (14%)
+
+================================================================================
+PART 4: TOP 5 MOST PROGRESSIVE DAs
+================================================================================
+
+1. Chesa Boudin (San Francisco, CA)
+   Mean Score: 3.75
+   N Ratings: 161
+   Familiarity: 41%
+   Very Progressive: 75%
+
+2. Pamela Price (Alameda County, CA)
+   Mean Score: 3.60
+   N Ratings: 20
+   Familiarity: 5%
+   Very Progressive: 60%
+
+3. Larry Krasner (Philadelphia, PA)
+   Mean Score: 3.58
+   N Ratings: 209
+   Familiarity: 54%
+   Very Progressive: 60%
+
+4. Mary Moriarty (Hennepin County, MN)
+   Mean Score: 3.43
+   N Ratings: 69
+   Familiarity: 18%
+   Very Progressive: 45%
+
+5. Satana Deberry (Durham County, NC)
+   Mean Score: 3.40
+   N Ratings: 35
+   Familiarity: 9%
+   Very Progressive: 40%
+
+================================================================================
+PART 5: TOP 5 MOST TRADITIONAL DAs
+================================================================================
+
+1. Rachel Mitchell (Maricopa County (Phoenix), AZ)
+   Mean Score: 1.61
+   N Ratings: 31
+   Familiarity: 8%
+   Very Traditional: 45%
+
+2. Amy Weirich (Shelby County (Memphis), TN)
+   Mean Score: 1.65
+   N Ratings: 31
+   Familiarity: 8%
+   Very Traditional: 55%
+
+3. Michael O'Malley (Cuyahoga County (Cleveland), OH)
+   Mean Score: 1.82
+   N Ratings: 17
+   Familiarity: 4%
+   Very Traditional: 29%
+
+4. Nancy O'Malley (Alameda County, CA)
+   Mean Score: 1.88
+   N Ratings: 17
+   Familiarity: 4%
+   Very Traditional: 35%
+
+5. Nathan Hochman (Los Angeles, CA)
+   Mean Score: 1.91
+   N Ratings: 32
+   Familiarity: 8%
+   Very Traditional: 28%
+
+================================================================================
+PART 6: ELECTORAL TRANSITIONS
+================================================================================
+
+Tracked Jurisdictions: 11
+Shifts toward traditional: 7
+Shifts toward progressive: 4
+Average change: -0.30
+
+Largest Shifts:
+
+1. San Francisco, CA
+   Chesa Boudin (3.75) → Brooke Jenkins (1.95)
+   Change: -1.80
+
+2. Los Angeles, CA
+   George Gascon (3.28) → Nathan Hochman (1.91)
+   Change: -1.38
+
+3. Multnomah County, OR
+   Mike Schmidt (3.26) → Nathan Vasquez (2.05)
+   Change: -1.20
+
+================================================================================
+PART 7: NOTABLE VS STATE COMPARISON
+================================================================================
+
+National DAs Mean: 2.74
+State DAs Mean: 2.06
+Gap: 0.68 points
+
+This represents a significant divergence in how the most prominent
+prosecutors are perceived compared to the broader prosecutorial landscape.
+
+================================================================================
+PART 8: POSITION EFFECTS
+================================================================================
+
+Key Finding: Different professional groups show distinct rating patterns:
+
+Prosecutor:
+   Mean Score: 3.18
+   % Progressive: 83.9%
+   % Traditional: 16.1%
+
+Defense Attorney:
+   Mean Score: 2.74
+   % Progressive: 65.7%
+   % Traditional: 34.3%
+
+Academic (e.g., law professor, criminal justice researcher):
+   Mean Score: 2.95
+   % Progressive: 74.7%
+   % Traditional: 25.3%
+
+================================================================================
+SUMMARY AND IMPLICATIONS
+================================================================================
+
+1. FAMILIARITY CRISIS: The vast majority of prosecutors, even at the state
+   level, are unfamiliar to criminal justice professionals.
+
+2. PROGRESSIVE BIAS IN NATIONAL SAMPLE: The 50 most notable prosecutors
+   skew significantly more progressive than state-level DAs.
+
+3. ELECTORAL TREND: Recent transitions show a movement toward more
+   traditional prosecutors in multiple jurisdictions.
+
+4. POSITION EFFECTS: Prosecutors, defense attorneys, and academics rate
+   the same DAs differently, suggesting varying perspectives on what
+   constitutes "progressive" prosecution.
+
+5. CONTROVERSY: High standard deviations for certain DAs indicate deep
+   disagreement about their classification.
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+
+All outputs have been saved to the output directory.
+For questions or issues, contact: Dvir Yogev, BERQ-J

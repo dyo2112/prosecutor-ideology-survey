@@ -1,0 +1,64 @@
+================================================================================
+PROSECUTORIAL PROGRESSIVENESS SURVEY - STATE RATINGS SUMMARY
+================================================================================
+
+📊 OVERALL STATISTICS
+--------------------------------------------------------------------------------
+Total survey responses: 463
+Total state prosecutors in survey: 860
+Prosecutors with any rating: 672
+Prosecutors with >= 10 ratings: 27
+Total valid ratings (all states): 2,223
+States covered in survey: 45
+
+📈 OVERALL PROGRESSIVENESS (for 27 well-rated prosecutors)
+--------------------------------------------------------------------------------
+Mean Progressiveness Score (All States Combined): 2.12
+Median Progressiveness Score (All States Combined): 1.94
+
+📏 RATING SCALE (1-4)
+--------------------------------------------------------------------------------
+1 = Very Traditional
+2 = Traditional
+3 = Progressive
+4 = Very Progressive
+(No neutral/mixed option in this survey)
+
+🏆 TOP 10 STATES BY TOTAL VALID RATINGS
+--------------------------------------------------------------------------------
+               total_valid_ratings  prosecutors_above_threshold  avg_ratings_per_prosecutor
+state                                                                                      
+New Mexico                     165                            4                        6.88
+Oregon                         164                            6                        9.65
+New Hampshire                  146                            6                        6.64
+Texas                          138                            5                        3.29
+Georgia                        110                            3                        5.24
+Tennessee                      110                            3                        6.47
+New York                       103                            0                        2.94
+Minnesota                       85                            0                        4.05
+Pennsylvania                    84                            0                        3.65
+Oklahoma                        79                            0                        4.16
+
+✅ STATES WITH PROSECUTORS ABOVE 10 RATING THRESHOLD
+--------------------------------------------------------------------------------
+               prosecutors_above_threshold  total_valid_ratings  avg_ratings_per_prosecutor
+state                                                                                      
+Oregon                                   6                  164                        9.65
+New Hampshire                            6                  146                        6.64
+Texas                                    5                  138                        3.29
+New Mexico                               4                  165                        6.88
+Georgia                                  3                  110                        5.24
+Tennessee                                3                  110                        6.47
+
+📈 STATE-LEVEL PROGRESSIVENESS DISTRIBUTIONS
+--------------------------------------------------------------------------------
+(States with sufficient data for analysis)
+              n_prosecutors_rated mean_progressiveness std_progressiveness min_progressiveness max_progressiveness score_range
+New Mexico                      4             1.745374            0.429197            1.153846            2.181818    1.027972
+Oregon                          6              1.68911            0.756203            1.176471              3.1875    2.011029
+New Hampshire                   6             2.298485            1.058479            1.090909                 3.5    2.409091
+Texas                           5             2.703864            0.480489              1.9375            3.181818    1.244318
+Georgia                         3             1.860577            0.272431            1.615385            2.153846    0.538462
+Tennessee                       3             2.416667            0.939119            1.333333                 3.0    1.666667
+
+================================================================================

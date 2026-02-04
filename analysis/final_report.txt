@@ -1,0 +1,49 @@
+
+FINAL ANALYSIS REPORT: DA PROGRESSIVENESS SURVEY
+============================================================
+
+SAMPLE COMPOSITION:
+- Total respondents (consented): 485
+- Academics: 185 (38.1%)
+- Defense Attorneys: 190 (39.2%)
+- Prosecutors: 39 (8.0%)
+
+KEY FINDINGS:
+
+1. OVERALL PROGRESSIVENESS
+   - Mean score for 50 national DAs: 3.40
+   - Distribution:
+     * Progressive (≥3.5): 27 (54%)
+     * Moderate (2.5-3.5): 14 (28%)
+     * Traditional (<2.5): 9 (18%)
+
+2. TOP 5 MOST PROGRESSIVE DAs:
+   - Chesa Boudin: 4.75 (n=160)
+   - Pamela Price: 4.60 (n=20)
+   - Larry Krasner: 4.57 (n=207)
+   - Mary Moriarty: 4.42 (n=69)
+   - Satana Deberry: 4.39 (n=31)
+
+3. TOP 5 MOST TRADITIONAL DAs:
+   - Brooke Jenkins: 2.10 (n=58)
+   - Nathan Hochman: 2.09 (n=32)
+   - Michael O'Malley: 1.94 (n=17)
+   - Amy Weirich: 1.84 (n=31)
+   - Rachel Mitchell: 1.68 (n=31)
+
+4. FAMILIARITY CRISIS:
+   - Mean familiarity rate: 14.5%
+   - Most familiar: Larry Krasner (53.9%)
+   - DAs with <10% familiarity: 29
+
+5. POSITION EFFECTS:
+   - Prosecutors rate progressive DAs highest
+   - Defense attorneys most skeptical
+   - Pattern reverses for state-level DAs
+
+6. ELECTORAL TRANSITIONS:
+   - 8 of 11 tracked jurisdictions shifted toward traditional prosecutors
+   - Largest shift: San Francisco (Boudin → Jenkins): -2.61 points
+
+============================================================
+Analysis complete. All outputs saved.

@@ -1,0 +1,210 @@
+---
+title: "District Comparison Analysis"
+output: html_document
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Load Required Libraries
+
+```{r libraries}
+library(tidyverse)
+library(knitr)
+```
+
+## 1. Load CSV Files
+
+```{r load-data}
+# Prompt user to select juris.csv
+cat("Please select juris.csv file:\n")
+juris_path <- file.choose()
+juris <- read.csv(juris_path, stringsAsFactors = FALSE)
+
+# Prompt user to select all_elections.csv
+cat("Please select all_elections.csv file:\n")
+all_elections_path <- file.choose()
+all_elections <- read.csv(all_elections_path, stringsAsFactors = FALSE)
+
+# Display basic info about loaded files
+cat("Juris data loaded:", nrow(juris), "rows,", ncol(juris), "columns\n")
+cat("All elections data loaded:", nrow(all_elections), "rows,", ncol(all_elections), "columns\n")
+
+# Handle NA values in district column
+na_count <- sum(is.na(juris$district))
+if(na_count > 0) {
+  cat("\nFound", na_count, "NA values in juris district column.\n")
+  cat("Replacing NA districts with county values...\n")
+  
+  # Replace NA districts with county values
+  juris$district <- ifelse(is.na(juris$district), juris$county, juris$district)
+  
+  # Check if any NAs remain
+  remaining_na <- sum(is.na(juris$district))
+  if(remaining_na > 0) {
+    cat("Warning:", remaining_na, "district values are still NA after replacement.\n")
+  } else {
+    cat("✓ All NA districts successfully replaced with county values.\n")
+  }
+}
+
+# Additional data cleaning for specific state-district mappings
+cat("\nApplying specific state-district mappings...\n")
+
+# For Kansas and Indiana, use county instead of district
+juris <- juris %>%
+  mutate(district = case_when(
+    state == "Kansas" ~ county,
+    state == "Indiana" ~ county,
+    TRUE ~ district
+  ))
+cat("✓ Using county values for Kansas and Indiana\n")
+
+# Remove "County" from district names
+juris$district <- gsub(" County$", "", juris$district)
+cat("✓ Removed 'County' suffix from district names\n")
+
+# Map specific Massachusetts districts
+juris <- juris %>%
+  mutate(district = case_when(
+    state == "Massachusetts" & district == "Worcester" ~ "Middle",
+    state == "Massachusetts" & district == "Middlesex" ~ "Northern",
+    TRUE ~ district
+  ))
+cat("✓ Mapped Massachusetts districts: Worcester → Middle, Middlesex → Northern\n")
+
+# Show summary of unique state-district combinations after cleaning
+cat("\nData cleaning complete. Updated unique state-district combinations:\n")
+cleaned_combos <- juris %>%
+  select(state, district) %>%
+  distinct() %>%
+  arrange(state, district)
+cat("Total unique combinations:", nrow(cleaned_combos), "\n")
+```
+
+## 2. Compare District Values
+
+```{r compare-districts}
+# Get unique districts from each dataset
+juris_districts <- unique(juris$district)
+all_elections_districts <- unique(all_elections$district)
+
+# Check which districts from juris are missing in all_elections
+missing_districts <- setdiff(juris_districts, all_elections_districts)
+
+# Display results
+cat("Unique districts in juris:", length(juris_districts), "\n")
+cat("Unique districts in all_elections:", length(all_elections_districts), "\n")
+
+if(length(missing_districts) == 0) {
+  cat("\n✓ All districts from juris exist in all_elections\n")
+} else {
+  cat("\n✗", length(missing_districts), "districts from juris are missing in all_elections:\n")
+  print(missing_districts)
+}
+```
+
+## 3. Compare State-District Combinations
+
+```{r compare-state-district}
+# Create unique state-district combinations
+juris_combos <- juris %>%
+  select(state, district) %>%
+  distinct() %>%
+  mutate(combo = paste(state, district, sep = "-"))
+
+all_elections_combos <- all_elections %>%
+  select(state, district) %>%
+  distinct() %>%
+  mutate(combo = paste(state, district, sep = "-"))
+
+# Check which combinations from juris are missing in all_elections
+missing_combos <- anti_join(juris_combos, all_elections_combos, by = c("state", "district"))
+
+# Display results
+cat("Unique state-district combinations in juris:", nrow(juris_combos), "\n")
+cat("Unique state-district combinations in all_elections:", nrow(all_elections_combos), "\n")
+
+if(nrow(missing_combos) == 0) {
+  cat("\n✓ All state-district combinations from juris exist in all_elections\n")
+} else {
+  cat("\n✗", nrow(missing_combos), "state-district combinations from juris are missing in all_elections:\n")
+  print(missing_combos)
+}
+```
+
+## 4. Create Filtered Dataset (top_5_juris)
+
+```{r create-filtered-dataset}
+# Get unique state-district combinations from juris
+juris_state_district <- juris %>%
+  select(state, district) %>%
+  distinct()
+
+# Filter all_elections to include only matching state-district combinations
+top_5_juris <- all_elections %>%
+  semi_join(juris_state_district, by = c("state", "district"))
+
+# Save the filtered dataset
+output_path <- file.path(dirname(all_elections_path), "top_5_juris.csv")
+write.csv(top_5_juris, output_path, row.names = FALSE)
+
+cat("Filtered dataset saved to:", output_path, "\n")
+cat("Rows in filtered dataset:", nrow(top_5_juris), "\n")
+```
+
+## 5. Count Rows by State in Filtered Dataset
+
+```{r count-by-state}
+# Count rows by state
+state_counts <- top_5_juris %>%
+  group_by(state) %>%
+  summarise(
+    row_count = n(),
+    unique_districts = n_distinct(district)
+  ) %>%
+  arrange(desc(row_count))
+
+# Display the results
+cat("\nRow counts by state in top_5_juris dataset:\n")
+kable(state_counts, 
+      col.names = c("State", "Number of Rows", "Unique Districts"),
+      align = c("l", "r", "r"))
+
+# Summary statistics
+cat("\nSummary:\n")
+cat("Total states:", nrow(state_counts), "\n")
+cat("Total rows:", sum(state_counts$row_count), "\n")
+cat("Average rows per state:", round(mean(state_counts$row_count), 2), "\n")
+```
+
+## 6. Additional Analysis
+
+```{r additional-analysis}
+# Show top 10 states by row count
+cat("\nTop 10 states by row count:\n")
+top_10_states <- head(state_counts, 10)
+kable(top_10_states,
+      col.names = c("State", "Number of Rows", "Unique Districts"),
+      align = c("l", "r", "r"))
+
+# Visualize state counts
+library(ggplot2)
+
+ggplot(state_counts, aes(x = reorder(state, row_count), y = row_count)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  coord_flip() +
+  labs(title = "Number of Rows by State in Filtered Dataset",
+       x = "State",
+       y = "Number of Rows") +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 8))
+```
+
+## Session Information
+
+```{r session-info}
+sessionInfo()
+```

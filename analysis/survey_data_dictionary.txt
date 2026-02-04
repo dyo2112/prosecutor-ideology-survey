@@ -1,0 +1,162 @@
+
+================================================================================
+PROSECUTORIAL PROGRESSIVENESS SURVEY - DATA DICTIONARY
+================================================================================
+
+DATASET OVERVIEW:
+-----------------
+File: PP_survey_draft_September_30__2025_10_47.csv
+Total Columns: 947
+Total Responses: 462 (343 completed, 119 partial)
+Survey Period: Data export from September 30, 2025
+
+PURPOSE:
+--------
+This survey collects ratings from criminal justice professionals on the 
+progressiveness of District Attorneys across the United States, creating a
+comprehensive database of prosecutor ratings on the traditional-progressive
+spectrum.
+
+================================================================================
+COLUMN STRUCTURE
+================================================================================
+
+1. METADATA COLUMNS (Columns 1-17):
+------------------------------------
+StartDate                   - Survey start timestamp
+EndDate                     - Survey completion timestamp  
+Status                      - Response status
+IPAddress                   - Respondent IP address
+Progress                    - Completion percentage
+Duration (in seconds)       - Time to complete survey
+Finished                    - TRUE/FALSE completion flag
+RecordedDate               - Timestamp of recording
+ResponseId                 - Unique response identifier
+RecipientLastName          - Recipient last name (if provided)
+RecipientFirstName         - Recipient first name (if provided)
+RecipientEmail             - Recipient email (if provided)
+ExternalReference          - External data reference
+LocationLatitude           - Geographic latitude
+LocationLongitude          - Geographic longitude
+DistributionChannel        - How survey was distributed
+UserLanguage               - Language preference
+
+2. INTRODUCTION & CONSENT (Columns 18-19):
+-------------------------------------------
+con                        - Consent/introduction text acknowledgment
+def                        - Definitions acknowledgment (traditional vs progressive)
+
+3. DEMOGRAPHICS (Columns 20-30):
+---------------------------------
+position                   - Professional role in criminal justice system
+                            (Judge, Prosecutor, Defense Attorney, Law Enforcement, etc.)
+age                        - Respondent age
+gender                     - Gender identity
+gender_4_TEXT              - Other gender specification (if selected)
+race_1 through race_7      - Race/ethnicity selections (multiple choice allowed)
+
+4. NOTABLE PROSECUTORS RATINGS (Columns 31-80):
+------------------------------------------------
+notable_1 through notable_50   - Ratings for 50 nationally prominent prosecutors
+                                 Each rated on progressive-traditional scale
+                                 ~79% average response rate for this section
+
+5. STATE-SPECIFIC PROSECUTOR RATINGS (Columns 81-944):
+-------------------------------------------------------
+860 columns total across 45 states, formatted as: [State]_[Number]
+
+Top states by number of prosecutors:
+- Texas_1 to Texas_42         (42 prosecutors)
+- New York_1 to New York_35    (35 prosecutors)
+- California_1 to California_34 (34 prosecutors)
+- Florida_1 to Florida_31       (31 prosecutors)
+- Michigan_1 to Michigan_27     (27 prosecutors)
+- Colorado_1 to Colorado_26     (26 prosecutors)
+- Arizona_1 to Arizona_25       (25 prosecutors)
+- Illinois_1 to Illinois_24     (24 prosecutors)
+- New Mexico_1 to New Mexico_24 (24 prosecutors)
+- Ohio_1 to Ohio_24             (24 prosecutors)
+- Pennsylvania_1 to Pennsylvania_23 (23 prosecutors)
+- Georgia_1 to Georgia_21       (21 prosecutors)
+- Minnesota_1 to Minnesota_21   (21 prosecutors)
+- North Carolina_1 to North Carolina_21 (21 prosecutors)
+- Maryland_1 to Maryland_22     (22 prosecutors)
+- Oklahoma_1 to Oklahoma_19     (19 prosecutors)
+- Virginia_1 to Virginia_21     (21 prosecutors)
+- Washington_1 to Washington_17 (17 prosecutors)
+- And 27 additional states with varying numbers
+
+Response rates for state sections vary (typically 1-5% as respondents only
+rate prosecutors from their own state or states they're familiar with)
+
+6. ADDITIONAL QUESTIONS (Columns 945-947):
+-------------------------------------------
+more                       - Agreement to rate additional prosecutors
+Q54                        - Open-ended: "What characteristics or policies define 
+                            a progressive prosecutor?"
+Q55                        - Multiple choice: Effect of progressive prosecutor 
+                            movement on criminal justice reform
+Q55_5_TEXT                 - Other effect specification (if selected)
+Q1                         - Additional question
+Q57                        - State selection validation
+RespondentState            - Respondent's state
+
+================================================================================
+RATING SCALE
+================================================================================
+
+Prosecutors are rated on a scale from:
+- Very Traditional
+- Somewhat Traditional  
+- Neutral/Mixed
+- Somewhat Progressive
+- Very Progressive
+- Don't Know/Unfamiliar
+
+================================================================================
+RESPONSE PATTERNS
+================================================================================
+
+Section Completion Rates:
+- Demographics: ~93% completion rate
+- Notable Prosecutors: ~79% completion rate
+- State-Specific: Varies by state (1-5% as expected)
+- Open-ended questions: Variable completion
+
+Professional Roles Represented:
+- Judges
+- Prosecutors
+- Defense Attorneys (Public Defenders and Private)
+- Law Enforcement
+- Legal Academics
+- Policy Advocates
+- Other Criminal Justice Professionals
+
+================================================================================
+DATA ANALYSIS CONSIDERATIONS
+================================================================================
+
+1. The first two rows contain headers and question text - skip for analysis
+2. Use row 3 onwards (index 2+) for actual response data
+3. Many cells will be empty for state-specific ratings (by design)
+4. Finished=TRUE indicates fully completed surveys
+5. Response patterns suggest respondents rate:
+   - Most/all notable prosecutors (national figures)
+   - Only prosecutors from their own state or familiar jurisdictions
+6. Consider weighting by respondent expertise/role when aggregating ratings
+7. Open-ended responses (Q54) provide qualitative context for ratings
+
+================================================================================
+KEY RESEARCH APPLICATIONS
+================================================================================
+
+This dataset enables:
+- Creating prosecutor progressiveness scores/rankings
+- Analyzing regional variations in prosecutorial approaches
+- Understanding how different CJ professionals perceive progressiveness
+- Identifying consensus vs. controversial prosecutors
+- Tracking changes in prosecutorial politics landscape
+- Validating progressive prosecutor classifications
+- Supporting research on prosecutorial elections and reforms
+
+================================================================================

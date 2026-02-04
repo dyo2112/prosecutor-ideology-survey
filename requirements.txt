@@ -1,0 +1,21 @@
+# Prosecutor Ideology Survey - Python Dependencies
+# ================================================
+
+# Core Data Science
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Statistical Modeling
+statsmodels>=0.14.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Progress & Utilities
+tqdm>=4.66.0
+
+# Optional: For development
+# pytest>=7.4.0
+# jupyter>=1.0.0
